@@ -1,0 +1,9 @@
+#!/bin/sh
+# repo-guard: refuse to commit an implant (stops the auto-commit behaviour of this malware family from spreading).
+node "$HOME/tools/repo-guard/repo-guard.js" hook || {
+  echo ""
+  echo "repo-guard: commit blocked — remove the files above first (node ~/tools/repo-guard/repo-guard.js scan . --fix)."
+  echo "            To bypass once (not recommended): git commit --no-verify"
+  exit 1
+}
+exit 0

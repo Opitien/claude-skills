@@ -1,0 +1,8 @@
+#!/bin/sh
+# repo-guard: scan after every pull / merge (an implant can arrive in a merge commit, as it did in Cravely).
+node "$HOME/tools/repo-guard/repo-guard.js" hook || {
+  echo ""
+  echo "repo-guard: the code you just pulled contains a malware implant. Do NOT run it."
+  echo "            Clean it with:  node ~/tools/repo-guard/repo-guard.js scan . --fix"
+}
+exit 0

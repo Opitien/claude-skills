@@ -1,0 +1,9 @@
+#!/bin/sh
+# repo-guard: scan the repository after every clone / checkout / branch switch.
+# Installed globally via `git config --global core.hooksPath`.
+node "$HOME/tools/repo-guard/repo-guard.js" hook || {
+  echo ""
+  echo "repo-guard: this repository contains a malware implant. Do NOT run npm install / npm start / open it in VS Code."
+  echo "            Clean it with:  node ~/tools/repo-guard/repo-guard.js scan . --fix"
+}
+exit 0
